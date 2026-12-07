@@ -1,0 +1,51 @@
+{
+  "protocol": "generic-json",
+  "model": "REPLACE_WANX_T2I_MODEL_ID",
+  "auth": {
+    "env": "DASHSCOPE_API_KEY",
+    "header": "Authorization",
+    "prefix": "Bearer "
+  },
+  "timeout": 120,
+  "requests": {
+    "generate": {
+      "url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis",
+      "body": {
+        "model": "${model}",
+        "input": {
+          "prompt": "${prompt}",
+          "negative_prompt": "${negative_prompt}"
+        },
+        "parameters": {
+          "size": "${size}",
+          "n": "${n}"
+        }
+      }
+    }
+  },
+  "result": {
+    "items_path": "output.results",
+    "url_path": "url"
+  },
+  "poll": {
+    "id_path": "output.task_id",
+    "url_template": "https://dashscope.aliyuncs.com/api/v1/tasks/${task_id}",
+    "status_path": "output.task_status",
+    "success": [
+      "SUCCEEDED"
+    ],
+    "failure": [
+      "FAILED",
+      "CANCELED",
+      "UNKNOWN"
+    ],
+    "interval": 3,
+    "auth": true
+  },
+  "headers": {
+    "X-DashScope-Async": "enable"
+  },
+  "variables": {
+    "size": "REPLACE_SUPPORTED_SIZE"
+  }
+}

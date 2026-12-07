@@ -1,0 +1,6 @@
+interface:
+  display_name: "参考图壁纸工作室"
+  short_description: "分析对标图并反推提示词，按更改方案生成壁纸，支持局部迭代与自配生图 API"
+  default_prompt: "使用 $wallpaper-reference-studio：现在我要做壁纸，这是我的参考图。"
+policy:
+  allow_implicit_invocation: true

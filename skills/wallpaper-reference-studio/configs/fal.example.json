@@ -1,0 +1,38 @@
+{
+  "protocol": "generic-json",
+  "model": "REPLACE_FAL_MODEL_PATH",
+  "auth": {
+    "env": "FAL_KEY",
+    "header": "Authorization",
+    "prefix": "Key "
+  },
+  "timeout": 120,
+  "requests": {
+    "generate": {
+      "url": "https://queue.fal.run/${model}",
+      "body": {
+        "prompt": "${prompt}",
+        "num_images": "${n}"
+      }
+    }
+  },
+  "result": {
+    "items_path": "images",
+    "url_path": "url"
+  },
+  "poll": {
+    "url_path": "status_url",
+    "id_path": "request_id",
+    "status_path": "status",
+    "success": [
+      "COMPLETED"
+    ],
+    "failure": [
+      "FAILED",
+      "ERROR"
+    ],
+    "result_url_path": "response_url",
+    "interval": 3,
+    "auth": true
+  }
+}

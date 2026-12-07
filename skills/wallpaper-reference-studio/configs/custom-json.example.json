@@ -1,0 +1,46 @@
+{
+  "protocol": "generic-json",
+  "model": "REPLACE_MODEL_ID",
+  "auth": {
+    "env": "WALLPAPER_API_KEY",
+    "header": "Authorization",
+    "prefix": "Bearer "
+  },
+  "timeout": 120,
+  "requests": {
+    "generate": {
+      "url": "https://REPLACE_API_HOST/generate",
+      "body": {
+        "model": "${model}",
+        "prompt": "${prompt}",
+        "negative_prompt": "${negative_prompt}",
+        "width": "${width}",
+        "height": "${height}",
+        "n": "${n}"
+      }
+    },
+    "edit": {
+      "url": "https://REPLACE_API_HOST/edit",
+      "required_variables": [
+        "images_data"
+      ],
+      "body": {
+        "model": "${model}",
+        "prompt": "${prompt}",
+        "images": "${images_data}",
+        "width": "${width}",
+        "height": "${height}",
+        "n": "${n}"
+      }
+    }
+  },
+  "result": {
+    "items_path": "data",
+    "url_path": "url",
+    "base64_path": "b64_json"
+  },
+  "variables": {
+    "width": 1008,
+    "height": 2240
+  }
+}

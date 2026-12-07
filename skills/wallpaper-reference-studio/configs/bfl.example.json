@@ -1,0 +1,44 @@
+{
+  "protocol": "generic-json",
+  "model": "REPLACE_FLUX_API_SLUG",
+  "auth": {
+    "env": "BFL_API_KEY",
+    "header": "x-key",
+    "prefix": ""
+  },
+  "timeout": 120,
+  "requests": {
+    "generate": {
+      "url": "https://api.bfl.ai/v1/${model}",
+      "body": {
+        "prompt": "${prompt}",
+        "width": "${width}",
+        "height": "${height}"
+      }
+    }
+  },
+  "result": {
+    "items_path": "result",
+    "url_path": "sample"
+  },
+  "poll": {
+    "url_path": "polling_url",
+    "id_path": "id",
+    "status_path": "status",
+    "success": [
+      "Ready"
+    ],
+    "failure": [
+      "Error",
+      "Failed",
+      "Request Moderated",
+      "Content Moderated"
+    ],
+    "interval": 3,
+    "auth": false
+  },
+  "variables": {
+    "width": 1008,
+    "height": 2240
+  }
+}

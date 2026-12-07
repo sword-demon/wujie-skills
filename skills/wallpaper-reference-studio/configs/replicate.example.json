@@ -1,0 +1,38 @@
+{
+  "protocol": "generic-json",
+  "model": "REPLACE_OWNER/MODEL",
+  "auth": {
+    "env": "REPLICATE_API_TOKEN",
+    "header": "Authorization",
+    "prefix": "Bearer "
+  },
+  "timeout": 120,
+  "requests": {
+    "generate": {
+      "url": "https://api.replicate.com/v1/models/${model}/predictions",
+      "body": {
+        "input": {
+          "prompt": "${prompt}"
+        }
+      }
+    }
+  },
+  "result": {
+    "items_path": "output",
+    "url_path": ""
+  },
+  "poll": {
+    "url_path": "urls.get",
+    "id_path": "id",
+    "status_path": "status",
+    "success": [
+      "succeeded"
+    ],
+    "failure": [
+      "failed",
+      "canceled"
+    ],
+    "interval": 3,
+    "auth": true
+  }
+}

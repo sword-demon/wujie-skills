@@ -1,0 +1,16 @@
+{
+  "protocol": "gemini",
+  "model": "REPLACE_IMAGE_MODEL_ID",
+  "base_url": "https://generativelanguage.googleapis.com/v1beta",
+  "auth": {
+    "env": "GEMINI_API_KEY",
+    "header": "x-goog-api-key",
+    "prefix": ""
+  },
+  "timeout": 120,
+  "parameters": {
+    "imageConfig": {
+      "aspectRatio": "9:16"
+    }
+  }
+}

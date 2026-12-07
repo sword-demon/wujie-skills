@@ -1,0 +1,46 @@
+{
+  "protocol": "generic-json",
+  "model": "REPLACE_SEEDREAM_MODEL_ID",
+  "auth": {
+    "env": "ARK_API_KEY",
+    "header": "Authorization",
+    "prefix": "Bearer "
+  },
+  "timeout": 120,
+  "requests": {
+    "generate": {
+      "url": "https://ark.cn-beijing.volces.com/api/v3/images/generations",
+      "optional_fields": [
+        "image"
+      ],
+      "body": {
+        "model": "${model}",
+        "prompt": "${prompt}",
+        "image": "${images_data}",
+        "size": "${size}",
+        "response_format": "url"
+      }
+    },
+    "edit": {
+      "url": "https://ark.cn-beijing.volces.com/api/v3/images/generations",
+      "required_variables": [
+        "images_data"
+      ],
+      "body": {
+        "model": "${model}",
+        "prompt": "${prompt}",
+        "image": "${images_data}",
+        "size": "${size}",
+        "response_format": "url"
+      }
+    }
+  },
+  "result": {
+    "items_path": "data",
+    "url_path": "url",
+    "base64_path": "b64_json"
+  },
+  "variables": {
+    "size": "REPLACE_SUPPORTED_PORTRAIT_SIZE"
+  }
+}
