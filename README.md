@@ -1,6 +1,6 @@
 # wujie-skills
 
-吾界的 Agent 技能集合。每个技能放在 `skills/<名称>/`，按通用 Agent Skills 结构组织，可复制到 Claude Code、Codex、OpenCode 等平台的技能目录使用。
+无解的 Agent 技能集合。每个技能放在 `skills/<名称>/`，按通用 Agent Skills 结构组织，可复制到 Claude Code、Codex、OpenCode 等平台的技能目录使用。
 
 ## 目录结构
 
