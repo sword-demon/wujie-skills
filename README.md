@@ -46,6 +46,7 @@ python3 --version
 ```text
 wujie-skills/
 ├── README.md
+├── LICENSE                           本仓库 MITNC-1.0（不含下方上游 MIT 技能）
 ├── .gitignore
 ├── .env.example                      notify 配置模板（可提交）；真实 .env 被忽略
 └── skills/
@@ -143,4 +144,6 @@ python3 skills/notify/scripts/notify.py send --title "标题" --message "正文"
 
 ## 许可证
 
-`skills/wallpaper-reference-studio/` 继承上游 MIT 许可证，见该目录 `LICENSE`。
+本仓库自有内容使用根目录 [LICENSE](LICENSE) 的 MITNC-1.0（MIT + NO CLAUDE，SPDX：`LicenseRef-MITNC-1.0`）。版权人为 sword-demon。
+
+`skills/wallpaper-reference-studio/` 来自上游，仍使用该目录内的 MIT 许可证，不随本仓库根许可证改变。分发该技能时保留其原有 `LICENSE`。
