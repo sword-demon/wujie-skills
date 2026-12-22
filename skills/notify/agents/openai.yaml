@@ -1,0 +1,6 @@
+interface:
+  display_name: "通知"
+  short_description: "把通知发到飞书交互式卡片或 QQ 邮箱，支持检查配置与 dry-run"
+  default_prompt: "使用 $notify：检查通知配置，并把这条消息发到已就绪的渠道。"
+policy:
+  allow_implicit_invocation: true

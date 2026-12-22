@@ -2,6 +2,7 @@
 *.local.json
 .env
 .env.*
+!.env.example
 .baoyu-skills/
 
 # 会话与生成结果
